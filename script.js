@@ -366,38 +366,82 @@ function updateCartCount() {
 
 // Hero Carousel - Only active on mobile
 function initHeroCarousel() {
-    // Use a combination of methods to reliably detect mobile screens
-    const isMobile = window.innerWidth <= 767 ||
-                     (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) ||
-                     window.screen.width <= 767;
-
-    if (!isMobile) {
-        // On tablet and desktop, ensure only first slide is active and stop any carousel
-        const slides = document.querySelectorAll('.carousel-slide');
-        slides.forEach((slide, index) => {
-            if (index === 0) {
-                slide.classList.add('active');
-            } else {
-                slide.classList.remove('active');
-            }
-        });
-        // Add a class to disable carousel behavior
-        document.querySelector('.carousel').classList.add('desktop-static');
-        return; // Don't initialize carousel at all
-    }
-
-    // Mobile carousel functionality - only runs on mobile
     const slides = document.querySelectorAll('.carousel-slide');
-    let currentSlide = 0;
+    const carousel = document.querySelector('.carousel');
 
-    function nextSlide() {
-        slides[currentSlide].classList.remove('active');
-        currentSlide = (currentSlide + 1) % slides.length;
-        slides[currentSlide].classList.add('active');
-    }
+    if (!slides.length || !carousel) return;
 
-    // Auto-slide every 3 seconds
-    setInterval(nextSlide, 3000);
+    // Mobile detection with more reliable method
+    const isMobile = () => {
+        // Check multiple methods for reliable mobile detection
+        const userAgent = navigator.userAgent.toLowerCase();
+        const isMobileUserAgent = /mobile|android|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(userAgent);
+        const isMobileWidth = window.innerWidth <= 767;
+        const isMobileScreen = window.screen.width <= 767;
+
+        // If any of these indicate mobile, return true
+        return isMobileWidth || isMobileScreen || isMobileUserAgent;
+    };
+
+    // Initial setup based on screen size
+    const setupCarousel = () => {
+        if (isMobile()) {
+            // MOBILE: Enable carousel with auto-sliding
+            carousel.classList.remove('desktop-static');
+
+            // Ensure only one slide is active initially
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[0].classList.add('active');
+
+            // Set up auto-sliding if not already set up
+            if (!window.carouselInterval) {
+                let currentSlide = 0;
+
+                const nextSlide = () => {
+                    slides[currentSlide].classList.remove('active');
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    slides[currentSlide].classList.add('active');
+                };
+
+                // Auto-slide every 3 seconds
+                window.carouselInterval = setInterval(nextSlide, 3000);
+            }
+
+        } else {
+            // DESKTOP/TABLET: Static single image, no sliding
+            carousel.classList.add('desktop-static');
+
+            // Clear any existing interval
+            if (window.carouselInterval) {
+                clearInterval(window.carouselInterval);
+                window.carouselInterval = null;
+            }
+
+            // Show only the first slide (index 0 - Nigerian Cuisine image)
+            slides.forEach((slide, index) => {
+                if (index === 0) { // Show first slide only
+                    slide.classList.add('active');
+                    slide.style.display = 'block';
+                } else {
+                    slide.classList.remove('active');
+                    slide.style.display = 'none';
+                }
+            });
+        }
+    };
+
+    // Run initial setup
+    setupCarousel();
+
+    // Also add resize listener to handle screen size changes
+    window.addEventListener('resize', () => {
+        // Clear previous interval
+        if (window.carouselInterval) {
+            clearInterval(window.carouselInterval);
+            window.carouselInterval = null;
+        }
+        setupCarousel();
+    });
 }
 
 // Mobile Menu

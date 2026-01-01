@@ -127,7 +127,7 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Barlow', sans-serif;
     background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
     color: var(--text-primary);
     line-height: 1.6;
@@ -401,32 +401,42 @@ footer {
     opacity: 1;
 }
 
-/* Responsive carousel behavior */
-@media (min-width: 768px) {
-    /* On tablet and desktop, hide inactive slides completely */
-    .carousel-slide:not(.active) {
-        display: none !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-        position: absolute !important;
-        left: -9999px !important;
-    }
+/* Desktop static carousel */
+.carousel.desktop-static {
+    position: relative;
+    overflow: hidden;
+}
 
-    /* Ensure active slide is visible */
-    .carousel-slide.active {
-        display: block !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        position: relative !important;
-        left: auto !important;
-    }
+.carousel.desktop-static .carousel-slide:not(.active) {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    position: absolute !important;
+    pointer-events: none !important;
+}
 
-    /* Additional rule for desktop static carousel */
-    .carousel.desktop-static .carousel-slide:not(.active) {
-        display: none !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-    }
+.carousel.desktop-static .carousel-slide.active {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Make sure the active slide covers the full carousel */
+.carousel-slide.active {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Remove any animations that might interfere */
+.carousel.desktop-static * {
+    animation: none !important;
+    transition: none !important;
 }
 
 .carousel-slide img {
@@ -437,21 +447,22 @@ footer {
     filter: brightness(0.7);
 }
 
-.hero-content {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    color: var(--text-primary);
-    z-index: 2;
-    max-width: 600px;
-    padding: 2rem;
-    background: rgba(0, 0, 0, 0.5);
-    border-radius: 20px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
+    .hero-content {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        padding: 2rem 1.5rem !important;
+        max-width: 100% !important;
+        border-radius: 20px !important;
+        text-align: center !important;
+        background: rgba(0, 0, 0, 0.3) !important;
+        backdrop-filter: blur(15px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        z-index: 2 !important;
+        color: var(--text-primary) !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+    }
 
 .hero-content h2 {
     font-size: 3rem;
@@ -541,7 +552,6 @@ footer {
     border-radius: 50px;
     color: var(--text-primary);
     font-size: 1rem;
-    font-family: 'Poppins', sans-serif;
     transition: all 0.3s ease;
     outline: none;
 }
@@ -1474,19 +1484,19 @@ footer {
 
     .hero-content {
         position: absolute !important;
-        top: auto !important;
-        bottom: 2rem !important;
+        top: 50% !important;
         left: 50% !important;
-        transform: translateX(-50%) !important;
+        transform: translate(-50%, -50%) !important;
         padding: 2rem 1.5rem !important;
-        max-width: 85% !important;
+        max-width: 100% !important;
         border-radius: 20px !important;
         text-align: center !important;
-        background: rgba(0, 0, 0, 0.7) !important;
-        backdrop-filter: blur(10px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        background: rgba(0, 0, 0, 0.3) !important;
+        backdrop-filter: blur(15px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
         z-index: 2 !important;
         color: var(--text-primary) !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
     }
 
     .hero-content h2 {
