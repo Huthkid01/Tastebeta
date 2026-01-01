@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TasteBeta - Checkout</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍔%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://checkout.flutterwave.com/v3.js"></script>
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader" class="loader">
+        <div class="loader-text">TasteBeta Fastfoods</div>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="TasteBeta Logo" class="logo-image">
+                <h1>TasteBeta</h1>
+            </div>
+            <nav>
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="build-pack.html">Build Pack</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html" class="active">Checkout</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="checkout">
+            <h2>Checkout</h2>
+            <div class="checkout-summary" id="checkout-summary">
+                <!-- Order summary will be displayed here -->
+            </div>
+            <form class="checkout-form" id="checkout-form">
+                <h3>Customer Information</h3>
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="instructions" placeholder="Special Instructions (Optional)" rows="2"></textarea>
+                </div>
+                <div class="delivery-options">
+                    <h3>Delivery Method</h3>
+                    <label class="option-label">
+                        <input type="radio" name="delivery_method" value="pickup" checked>
+                        <span class="option-text">Pickup - Free</span>
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="delivery_method" value="delivery">
+                        <span class="option-text">Delivery (Ikorodu only) - ₦2000</span>
+                    </label>
+                </div>
+                <div class="form-group" id="address-field" style="display: none;">
+                    <textarea name="address" placeholder="Delivery Address" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="pay-btn">Pay with Flutterwave</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>TasteBeta</h4>
+                <p>Authentic Nigerian and Fast Food Delights in Ikorodu, Lagos State</p>
+                <p><strong>Store Address:</strong><br>Ikorodu, Lagos</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="build-pack.html">Build Pack</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com/tastebeta" target="_blank" class="social-icon instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/234XXXXXXXXXX" target="_blank" class="social-icon whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 TasteBeta. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Cart Button -->
+    <div id="floating-cart" class="floating-cart">
+        <i class="fas fa-hamburger"></i>
+        <span id="cart-count" class="cart-count">0</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
